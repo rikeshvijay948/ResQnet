@@ -25,6 +25,7 @@ import {
   FaUserCheck,
   FaUtensils,
   FaBuilding,
+  FaHeart,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -194,6 +195,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-structural-modal"));
+        },
+      },
+      {
+        id: "psychological-first-aid",
+        title: "Disaster Psychological First Aid (PFA)",
+        subtitle: "WHO crisis stabilization, Box Breathing pacer, 5-4-3-2-1 grounding & 24/7 helplines",
+        category: "Emergency Action",
+        icon: FaHeart,
+        color: "bg-purple-600 text-white",
+        badge: "Alt + P",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-pfa-modal"));
         },
       },
       {

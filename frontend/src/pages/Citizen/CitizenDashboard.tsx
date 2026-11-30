@@ -113,6 +113,16 @@ export const CitizenDashboard: React.FC = () => {
                 <span>💧</span>
                 <span>Ration Planner</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-pfa-modal"))}
+                className="py-3 px-4 rounded-2xl bg-purple-50 hover:bg-purple-100 text-purple-900 text-xs font-bold border border-purple-200/80 transition active:scale-95 flex items-center gap-2 shadow-2xs"
+                title="WHO psychological first aid, panic de-escalation breathing pacer & trauma helplines"
+              >
+                <span>🧠</span>
+                <span>Mental Health PFA</span>
+              </button>
               <BatterySentinelBadge />
               <Link
                 to="/report-emergency"

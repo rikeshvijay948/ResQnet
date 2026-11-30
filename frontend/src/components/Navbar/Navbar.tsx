@@ -18,6 +18,7 @@ import TraumaDiagnosticModal from "../Common/TraumaDiagnosticModal";
 import VolunteerCheckInModal from "../Common/VolunteerCheckInModal";
 import DisasterRationCalculatorModal from "../Common/DisasterRationCalculatorModal";
 import StructuralDamageTriageModal from "../Common/StructuralDamageTriageModal";
+import PsychologicalFirstAidModal from "../Common/PsychologicalFirstAidModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -75,6 +76,7 @@ function Navbar() {
   const [checkInOpen, setCheckInOpen] = useState(false);
   const [rationOpen, setRationOpen] = useState(false);
   const [structuralOpen, setStructuralOpen] = useState(false);
+  const [pfaOpen, setPfaOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -173,6 +175,7 @@ function Navbar() {
     const handleOpenCheckIn = () => setCheckInOpen(true);
     const handleOpenRation = () => setRationOpen(true);
     const handleOpenStructural = () => setStructuralOpen(true);
+    const handleOpenPfa = () => setPfaOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -189,6 +192,7 @@ function Navbar() {
     window.addEventListener("open-checkin-modal", handleOpenCheckIn);
     window.addEventListener("open-ration-modal", handleOpenRation);
     window.addEventListener("open-structural-modal", handleOpenStructural);
+    window.addEventListener("open-pfa-modal", handleOpenPfa);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -205,6 +209,7 @@ function Navbar() {
       window.removeEventListener("open-checkin-modal", handleOpenCheckIn);
       window.removeEventListener("open-ration-modal", handleOpenRation);
       window.removeEventListener("open-structural-modal", handleOpenStructural);
+      window.removeEventListener("open-pfa-modal", handleOpenPfa);
     };
   }, []);
 
@@ -855,6 +860,12 @@ function Navbar() {
       <StructuralDamageTriageModal
         isOpen={structuralOpen}
         onClose={() => setStructuralOpen(false)}
+      />
+
+      {/* Disaster Mental Health & Psychological First Aid (PFA) Modal */}
+      <PsychologicalFirstAidModal
+        isOpen={pfaOpen}
+        onClose={() => setPfaOpen(false)}
       />
     </>
   );
