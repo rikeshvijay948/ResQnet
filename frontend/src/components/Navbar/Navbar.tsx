@@ -16,6 +16,7 @@ import MissingPersonsModal from "../Common/MissingPersonsModal";
 import EvacuationRouteModal from "../Common/EvacuationRouteModal";
 import TraumaDiagnosticModal from "../Common/TraumaDiagnosticModal";
 import VolunteerCheckInModal from "../Common/VolunteerCheckInModal";
+import DisasterRationCalculatorModal from "../Common/DisasterRationCalculatorModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -71,6 +72,7 @@ function Navbar() {
   const [evacuationOpen, setEvacuationOpen] = useState(false);
   const [traumaOpen, setTraumaOpen] = useState(false);
   const [checkInOpen, setCheckInOpen] = useState(false);
+  const [rationOpen, setRationOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -167,6 +169,7 @@ function Navbar() {
     const handleOpenEvacuation = () => setEvacuationOpen(true);
     const handleOpenTrauma = () => setTraumaOpen(true);
     const handleOpenCheckIn = () => setCheckInOpen(true);
+    const handleOpenRation = () => setRationOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -181,6 +184,7 @@ function Navbar() {
     window.addEventListener("open-evacuation-modal", handleOpenEvacuation);
     window.addEventListener("open-trauma-modal", handleOpenTrauma);
     window.addEventListener("open-checkin-modal", handleOpenCheckIn);
+    window.addEventListener("open-ration-modal", handleOpenRation);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -195,6 +199,7 @@ function Navbar() {
       window.removeEventListener("open-evacuation-modal", handleOpenEvacuation);
       window.removeEventListener("open-trauma-modal", handleOpenTrauma);
       window.removeEventListener("open-checkin-modal", handleOpenCheckIn);
+      window.removeEventListener("open-ration-modal", handleOpenRation);
     };
   }, []);
 
@@ -833,6 +838,12 @@ function Navbar() {
       <VolunteerCheckInModal
         isOpen={checkInOpen}
         onClose={() => setCheckInOpen(false)}
+      />
+
+      {/* Disaster Water & Food Ration Survival Planner Modal */}
+      <DisasterRationCalculatorModal
+        isOpen={rationOpen}
+        onClose={() => setRationOpen(false)}
       />
     </>
   );

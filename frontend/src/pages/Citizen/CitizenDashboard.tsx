@@ -103,6 +103,16 @@ export const CitizenDashboard: React.FC = () => {
                 <span>👨‍👩‍👧</span>
                 <span>Missing Persons</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-ration-modal"))}
+                className="py-3 px-4 rounded-2xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 text-xs font-bold border border-cyan-200/80 transition active:scale-95 flex items-center gap-2 shadow-2xs"
+                title="Humanitarian water & food ration survival calculator for cut-off communities"
+              >
+                <span>💧</span>
+                <span>Ration Planner</span>
+              </button>
               <BatterySentinelBadge />
               <Link
                 to="/report-emergency"

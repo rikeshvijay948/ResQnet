@@ -23,6 +23,7 @@ import {
   FaRoute,
   FaUserMd,
   FaUserCheck,
+  FaUtensils,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -166,6 +167,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-checkin-modal"));
+        },
+      },
+      {
+        id: "disaster-rations",
+        title: "Disaster Water & Ration Survival Planner",
+        subtitle: "Sphere standard humanitarian hydration, caloric quotas & staple food manifest calculator",
+        category: "Emergency Action",
+        icon: FaUtensils,
+        color: "bg-blue-600 text-white",
+        badge: "Alt + R",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-ration-modal"));
         },
       },
       {
