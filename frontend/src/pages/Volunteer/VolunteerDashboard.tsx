@@ -224,6 +224,17 @@ export const VolunteerDashboard: React.FC = () => {
                 <span>🩺</span>
                 <span>Trauma Calc</span>
               </button>
+
+              {/* Responder Liveness & Safety Check-In Trigger */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-checkin-modal"))}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold border border-teal-200/80 transition active:scale-95 shadow-2xs"
+                title="Open SAR Responder Liveness & Dead-Man Safety Check-In Sentinel"
+              >
+                <span>🛡️</span>
+                <span>Safety Check-In</span>
+              </button>
             </div>
           </div>
         </div>

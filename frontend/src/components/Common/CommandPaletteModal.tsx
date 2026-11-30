@@ -22,6 +22,7 @@ import {
   FaUserFriends,
   FaRoute,
   FaUserMd,
+  FaUserCheck,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -152,6 +153,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-trauma-modal"));
+        },
+      },
+      {
+        id: "volunteer-checkin",
+        title: "Responder Liveness & Safety Check-In",
+        subtitle: "Automated dead-man countdown timer, GPS liveness pulse & emergency Mayday alert",
+        category: "Emergency Action",
+        icon: FaUserCheck,
+        color: "bg-teal-600 text-white",
+        badge: "Alt + S",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-checkin-modal"));
         },
       },
       {

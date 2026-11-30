@@ -15,6 +15,7 @@ import EmergencyWhistleModal from "../Common/EmergencyWhistleModal";
 import MissingPersonsModal from "../Common/MissingPersonsModal";
 import EvacuationRouteModal from "../Common/EvacuationRouteModal";
 import TraumaDiagnosticModal from "../Common/TraumaDiagnosticModal";
+import VolunteerCheckInModal from "../Common/VolunteerCheckInModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -69,6 +70,7 @@ function Navbar() {
   const [missingPersonsOpen, setMissingPersonsOpen] = useState(false);
   const [evacuationOpen, setEvacuationOpen] = useState(false);
   const [traumaOpen, setTraumaOpen] = useState(false);
+  const [checkInOpen, setCheckInOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -164,6 +166,7 @@ function Navbar() {
     const handleOpenMissingPersons = () => setMissingPersonsOpen(true);
     const handleOpenEvacuation = () => setEvacuationOpen(true);
     const handleOpenTrauma = () => setTraumaOpen(true);
+    const handleOpenCheckIn = () => setCheckInOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -177,6 +180,7 @@ function Navbar() {
     window.addEventListener("open-missing-persons-modal", handleOpenMissingPersons);
     window.addEventListener("open-evacuation-modal", handleOpenEvacuation);
     window.addEventListener("open-trauma-modal", handleOpenTrauma);
+    window.addEventListener("open-checkin-modal", handleOpenCheckIn);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -190,6 +194,7 @@ function Navbar() {
       window.removeEventListener("open-missing-persons-modal", handleOpenMissingPersons);
       window.removeEventListener("open-evacuation-modal", handleOpenEvacuation);
       window.removeEventListener("open-trauma-modal", handleOpenTrauma);
+      window.removeEventListener("open-checkin-modal", handleOpenCheckIn);
     };
   }, []);
 
@@ -822,6 +827,12 @@ function Navbar() {
       <TraumaDiagnosticModal
         isOpen={traumaOpen}
         onClose={() => setTraumaOpen(false)}
+      />
+
+      {/* Volunteer Liveness & Dead-Man Safety Check-In Sentinel Modal */}
+      <VolunteerCheckInModal
+        isOpen={checkInOpen}
+        onClose={() => setCheckInOpen(false)}
       />
     </>
   );
