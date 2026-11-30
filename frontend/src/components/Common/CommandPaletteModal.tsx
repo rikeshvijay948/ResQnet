@@ -24,6 +24,7 @@ import {
   FaUserMd,
   FaUserCheck,
   FaUtensils,
+  FaBuilding,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -180,6 +181,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-ration-modal"));
+        },
+      },
+      {
+        id: "structural-triage",
+        title: "Post-Disaster Structural Damage Triage",
+        subtitle: "ATC-20 building safety evaluation, collapse hazard inspection & placard determination",
+        category: "Emergency Action",
+        icon: FaBuilding,
+        color: "bg-amber-600 text-white",
+        badge: "Alt + B",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-structural-modal"));
         },
       },
       {

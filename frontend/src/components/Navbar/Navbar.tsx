@@ -17,6 +17,7 @@ import EvacuationRouteModal from "../Common/EvacuationRouteModal";
 import TraumaDiagnosticModal from "../Common/TraumaDiagnosticModal";
 import VolunteerCheckInModal from "../Common/VolunteerCheckInModal";
 import DisasterRationCalculatorModal from "../Common/DisasterRationCalculatorModal";
+import StructuralDamageTriageModal from "../Common/StructuralDamageTriageModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -73,6 +74,7 @@ function Navbar() {
   const [traumaOpen, setTraumaOpen] = useState(false);
   const [checkInOpen, setCheckInOpen] = useState(false);
   const [rationOpen, setRationOpen] = useState(false);
+  const [structuralOpen, setStructuralOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -170,6 +172,7 @@ function Navbar() {
     const handleOpenTrauma = () => setTraumaOpen(true);
     const handleOpenCheckIn = () => setCheckInOpen(true);
     const handleOpenRation = () => setRationOpen(true);
+    const handleOpenStructural = () => setStructuralOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -185,6 +188,7 @@ function Navbar() {
     window.addEventListener("open-trauma-modal", handleOpenTrauma);
     window.addEventListener("open-checkin-modal", handleOpenCheckIn);
     window.addEventListener("open-ration-modal", handleOpenRation);
+    window.addEventListener("open-structural-modal", handleOpenStructural);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -200,6 +204,7 @@ function Navbar() {
       window.removeEventListener("open-trauma-modal", handleOpenTrauma);
       window.removeEventListener("open-checkin-modal", handleOpenCheckIn);
       window.removeEventListener("open-ration-modal", handleOpenRation);
+      window.removeEventListener("open-structural-modal", handleOpenStructural);
     };
   }, []);
 
@@ -844,6 +849,12 @@ function Navbar() {
       <DisasterRationCalculatorModal
         isOpen={rationOpen}
         onClose={() => setRationOpen(false)}
+      />
+
+      {/* Post-Disaster Structural Damage Triage & Placard Modal */}
+      <StructuralDamageTriageModal
+        isOpen={structuralOpen}
+        onClose={() => setStructuralOpen(false)}
       />
     </>
   );

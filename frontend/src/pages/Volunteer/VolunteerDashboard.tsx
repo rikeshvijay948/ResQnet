@@ -235,6 +235,17 @@ export const VolunteerDashboard: React.FC = () => {
                 <span>🛡️</span>
                 <span>Safety Check-In</span>
               </button>
+
+              {/* Structural Damage & ATC-20 Triage Trigger */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-structural-modal"))}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200/80 transition active:scale-95 shadow-2xs"
+                title="Open Post-Disaster ATC-20 Structural Damage & Building Safety Triage"
+              >
+                <span>🏢</span>
+                <span>Structural Triage</span>
+              </button>
             </div>
           </div>
         </div>
