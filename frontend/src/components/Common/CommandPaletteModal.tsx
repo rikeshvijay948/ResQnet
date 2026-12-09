@@ -27,6 +27,7 @@ import {
   FaBuilding,
   FaHeart,
   FaBiohazard,
+  FaBroadcastTower,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -222,6 +223,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-hazmat-modal"));
+        },
+      },
+      {
+        id: "emergency-comms",
+        title: "Emergency Radio & Mesh Comms Directory",
+        subtitle: "Blackout HAM/VHF/LoRa frequencies, NATO phonetic encoder & radio net log",
+        category: "Tools",
+        icon: FaBroadcastTower,
+        color: "bg-indigo-700 text-white",
+        badge: "Alt + O",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-comms-modal"));
         },
       },
       {

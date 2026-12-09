@@ -257,6 +257,17 @@ export const VolunteerDashboard: React.FC = () => {
                 <span>☣️</span>
                 <span>HazMat ERG</span>
               </button>
+
+              {/* Emergency Radio & Mesh Comms Trigger */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-comms-modal"))}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold border border-indigo-200/80 transition active:scale-95 shadow-2xs"
+                title="Open Off-Grid Amateur Radio Frequencies & NATO Phonetic Relay"
+              >
+                <span>📻</span>
+                <span>Radio Net</span>
+              </button>
             </div>
           </div>
         </div>

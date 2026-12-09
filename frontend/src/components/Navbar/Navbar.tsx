@@ -20,6 +20,7 @@ import DisasterRationCalculatorModal from "../Common/DisasterRationCalculatorMod
 import StructuralDamageTriageModal from "../Common/StructuralDamageTriageModal";
 import PsychologicalFirstAidModal from "../Common/PsychologicalFirstAidModal";
 import HazmatPlacardModal from "../Common/HazmatPlacardModal";
+import EmergencyCommsModal from "../Common/EmergencyCommsModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -79,6 +80,7 @@ function Navbar() {
   const [structuralOpen, setStructuralOpen] = useState(false);
   const [pfaOpen, setPfaOpen] = useState(false);
   const [hazmatOpen, setHazmatOpen] = useState(false);
+  const [commsOpen, setCommsOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -179,6 +181,7 @@ function Navbar() {
     const handleOpenStructural = () => setStructuralOpen(true);
     const handleOpenPfa = () => setPfaOpen(true);
     const handleOpenHazmat = () => setHazmatOpen(true);
+    const handleOpenComms = () => setCommsOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -197,6 +200,7 @@ function Navbar() {
     window.addEventListener("open-structural-modal", handleOpenStructural);
     window.addEventListener("open-pfa-modal", handleOpenPfa);
     window.addEventListener("open-hazmat-modal", handleOpenHazmat);
+    window.addEventListener("open-comms-modal", handleOpenComms);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -215,6 +219,7 @@ function Navbar() {
       window.removeEventListener("open-structural-modal", handleOpenStructural);
       window.removeEventListener("open-pfa-modal", handleOpenPfa);
       window.removeEventListener("open-hazmat-modal", handleOpenHazmat);
+      window.removeEventListener("open-comms-modal", handleOpenComms);
     };
   }, []);
 
@@ -877,6 +882,12 @@ function Navbar() {
       <HazmatPlacardModal
         isOpen={hazmatOpen}
         onClose={() => setHazmatOpen(false)}
+      />
+
+      {/* Emergency Amateur Radio & Off-Grid Mesh Comms Modal */}
+      <EmergencyCommsModal
+        isOpen={commsOpen}
+        onClose={() => setCommsOpen(false)}
       />
     </>
   );
