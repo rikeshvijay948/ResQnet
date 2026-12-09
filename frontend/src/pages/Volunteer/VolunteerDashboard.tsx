@@ -268,6 +268,17 @@ export const VolunteerDashboard: React.FC = () => {
                 <span>📻</span>
                 <span>Radio Net</span>
               </button>
+
+              {/* Helicopter Medevac HLZ & 9-Line Trigger */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-medevac-modal"))}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-semibold border border-sky-200/80 transition active:scale-95 shadow-2xs"
+                title="Open Helicopter Landing Zone Safety Audit & 9-Line Medevac Builder"
+              >
+                <span>🚁</span>
+                <span>Medevac LZ</span>
+              </button>
             </div>
           </div>
         </div>

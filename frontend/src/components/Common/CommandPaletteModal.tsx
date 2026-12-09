@@ -28,6 +28,7 @@ import {
   FaHeart,
   FaBiohazard,
   FaBroadcastTower,
+  FaHelicopter,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -236,6 +237,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-comms-modal"));
+        },
+      },
+      {
+        id: "medevac-lz",
+        title: "Medevac HLZ & 9-Line Dispatch",
+        subtitle: "Helicopter landing zone clearance audit & air ambulance 9-line transmission builder",
+        category: "Emergency Action",
+        icon: FaHelicopter,
+        color: "bg-sky-700 text-white",
+        badge: "Alt + L",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-medevac-modal"));
         },
       },
       {

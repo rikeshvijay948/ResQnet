@@ -21,6 +21,7 @@ import StructuralDamageTriageModal from "../Common/StructuralDamageTriageModal";
 import PsychologicalFirstAidModal from "../Common/PsychologicalFirstAidModal";
 import HazmatPlacardModal from "../Common/HazmatPlacardModal";
 import EmergencyCommsModal from "../Common/EmergencyCommsModal";
+import MedevacLzModal from "../Common/MedevacLzModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -81,6 +82,7 @@ function Navbar() {
   const [pfaOpen, setPfaOpen] = useState(false);
   const [hazmatOpen, setHazmatOpen] = useState(false);
   const [commsOpen, setCommsOpen] = useState(false);
+  const [medevacOpen, setMedevacOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -182,6 +184,7 @@ function Navbar() {
     const handleOpenPfa = () => setPfaOpen(true);
     const handleOpenHazmat = () => setHazmatOpen(true);
     const handleOpenComms = () => setCommsOpen(true);
+    const handleOpenMedevac = () => setMedevacOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -201,6 +204,7 @@ function Navbar() {
     window.addEventListener("open-pfa-modal", handleOpenPfa);
     window.addEventListener("open-hazmat-modal", handleOpenHazmat);
     window.addEventListener("open-comms-modal", handleOpenComms);
+    window.addEventListener("open-medevac-modal", handleOpenMedevac);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -220,6 +224,7 @@ function Navbar() {
       window.removeEventListener("open-pfa-modal", handleOpenPfa);
       window.removeEventListener("open-hazmat-modal", handleOpenHazmat);
       window.removeEventListener("open-comms-modal", handleOpenComms);
+      window.removeEventListener("open-medevac-modal", handleOpenMedevac);
     };
   }, []);
 
@@ -888,6 +893,12 @@ function Navbar() {
       <EmergencyCommsModal
         isOpen={commsOpen}
         onClose={() => setCommsOpen(false)}
+      />
+
+      {/* Helicopter Medevac HLZ & 9-Line Dispatch Modal */}
+      <MedevacLzModal
+        isOpen={medevacOpen}
+        onClose={() => setMedevacOpen(false)}
       />
     </>
   );
