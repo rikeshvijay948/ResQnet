@@ -246,6 +246,17 @@ export const VolunteerDashboard: React.FC = () => {
                 <span>🏢</span>
                 <span>Structural Triage</span>
               </button>
+
+              {/* ERG HazMat Placard Decoder Trigger */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-hazmat-modal"))}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-800 text-xs font-semibold border border-red-200/80 transition active:scale-95 shadow-2xs"
+                title="Open UN/NA ERG HazMat Placard & Downwind Isolation Decoder"
+              >
+                <span>☣️</span>
+                <span>HazMat ERG</span>
+              </button>
             </div>
           </div>
         </div>

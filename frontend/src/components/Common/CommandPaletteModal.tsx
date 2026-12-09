@@ -26,6 +26,7 @@ import {
   FaUtensils,
   FaBuilding,
   FaHeart,
+  FaBiohazard,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -208,6 +209,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-pfa-modal"));
+        },
+      },
+      {
+        id: "hazmat-erg",
+        title: "ERG HazMat Placard & Plume Decoder",
+        subtitle: "Decode UN chemical placards, 360° isolation perimeter, PPE & downwind evacuation vector",
+        category: "Emergency Action",
+        icon: FaBiohazard,
+        color: "bg-red-600 text-white",
+        badge: "Alt + H",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-hazmat-modal"));
         },
       },
       {

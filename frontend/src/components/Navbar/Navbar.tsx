@@ -19,6 +19,7 @@ import VolunteerCheckInModal from "../Common/VolunteerCheckInModal";
 import DisasterRationCalculatorModal from "../Common/DisasterRationCalculatorModal";
 import StructuralDamageTriageModal from "../Common/StructuralDamageTriageModal";
 import PsychologicalFirstAidModal from "../Common/PsychologicalFirstAidModal";
+import HazmatPlacardModal from "../Common/HazmatPlacardModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -77,6 +78,7 @@ function Navbar() {
   const [rationOpen, setRationOpen] = useState(false);
   const [structuralOpen, setStructuralOpen] = useState(false);
   const [pfaOpen, setPfaOpen] = useState(false);
+  const [hazmatOpen, setHazmatOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -176,6 +178,7 @@ function Navbar() {
     const handleOpenRation = () => setRationOpen(true);
     const handleOpenStructural = () => setStructuralOpen(true);
     const handleOpenPfa = () => setPfaOpen(true);
+    const handleOpenHazmat = () => setHazmatOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -193,6 +196,7 @@ function Navbar() {
     window.addEventListener("open-ration-modal", handleOpenRation);
     window.addEventListener("open-structural-modal", handleOpenStructural);
     window.addEventListener("open-pfa-modal", handleOpenPfa);
+    window.addEventListener("open-hazmat-modal", handleOpenHazmat);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -210,6 +214,7 @@ function Navbar() {
       window.removeEventListener("open-ration-modal", handleOpenRation);
       window.removeEventListener("open-structural-modal", handleOpenStructural);
       window.removeEventListener("open-pfa-modal", handleOpenPfa);
+      window.removeEventListener("open-hazmat-modal", handleOpenHazmat);
     };
   }, []);
 
@@ -866,6 +871,12 @@ function Navbar() {
       <PsychologicalFirstAidModal
         isOpen={pfaOpen}
         onClose={() => setPfaOpen(false)}
+      />
+
+      {/* ERG HazMat Placard & Plume Isolation Decoder Modal */}
+      <HazmatPlacardModal
+        isOpen={hazmatOpen}
+        onClose={() => setHazmatOpen(false)}
       />
     </>
   );
