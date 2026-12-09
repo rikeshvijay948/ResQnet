@@ -191,7 +191,16 @@ export const FacilitiesDirectory: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent("open-shelter-modal"))}
+              className="px-4 py-2.5 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 active:scale-95 text-xs font-semibold shadow-2xs transition flex items-center gap-2"
+              title="Open live relief shelter bed capacity, accessible cots & intake roster"
+            >
+              <span>🛏️</span>
+              <span>Bed Capacity</span>
+            </button>
+
             <button
               onClick={() => window.dispatchEvent(new CustomEvent("open-evacuation-modal"))}
               className="px-4 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 active:scale-95 text-xs font-semibold shadow-2xs transition flex items-center gap-2"

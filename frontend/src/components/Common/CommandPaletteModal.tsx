@@ -29,6 +29,7 @@ import {
   FaBiohazard,
   FaBroadcastTower,
   FaHelicopter,
+  FaBed,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -250,6 +251,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-medevac-modal"));
+        },
+      },
+      {
+        id: "shelter-capacity",
+        title: "Relief Shelter Bed Capacity & Intake",
+        subtitle: "Live open relief beds, accessible elderly cots, medical isolation & SitRep export",
+        category: "Tools",
+        icon: FaBed,
+        color: "bg-teal-700 text-white",
+        badge: "Alt + N",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-shelter-modal"));
         },
       },
       {
