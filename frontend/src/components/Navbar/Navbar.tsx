@@ -23,6 +23,7 @@ import HazmatPlacardModal from "../Common/HazmatPlacardModal";
 import EmergencyCommsModal from "../Common/EmergencyCommsModal";
 import MedevacLzModal from "../Common/MedevacLzModal";
 import ShelterCapacityModal from "../Common/ShelterCapacityModal";
+import EmergencyPowerBudgetModal from "../Common/EmergencyPowerBudgetModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -85,6 +86,7 @@ function Navbar() {
   const [commsOpen, setCommsOpen] = useState(false);
   const [medevacOpen, setMedevacOpen] = useState(false);
   const [shelterOpen, setShelterOpen] = useState(false);
+  const [powerBudgetOpen, setPowerBudgetOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -188,6 +190,7 @@ function Navbar() {
     const handleOpenComms = () => setCommsOpen(true);
     const handleOpenMedevac = () => setMedevacOpen(true);
     const handleOpenShelter = () => setShelterOpen(true);
+    const handleOpenPowerBudget = () => setPowerBudgetOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -209,6 +212,7 @@ function Navbar() {
     window.addEventListener("open-comms-modal", handleOpenComms);
     window.addEventListener("open-medevac-modal", handleOpenMedevac);
     window.addEventListener("open-shelter-modal", handleOpenShelter);
+    window.addEventListener("open-power-budget-modal", handleOpenPowerBudget);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -230,6 +234,7 @@ function Navbar() {
       window.removeEventListener("open-comms-modal", handleOpenComms);
       window.removeEventListener("open-medevac-modal", handleOpenMedevac);
       window.removeEventListener("open-shelter-modal", handleOpenShelter);
+      window.removeEventListener("open-power-budget-modal", handleOpenPowerBudget);
     };
   }, []);
 
@@ -910,6 +915,12 @@ function Navbar() {
       <ShelterCapacityModal
         isOpen={shelterOpen}
         onClose={() => setShelterOpen(false)}
+      />
+
+      {/* Off-Grid Solar & Generator Power Budget Planner Modal */}
+      <EmergencyPowerBudgetModal
+        isOpen={powerBudgetOpen}
+        onClose={() => setPowerBudgetOpen(false)}
       />
     </>
   );

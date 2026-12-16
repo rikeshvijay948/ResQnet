@@ -214,7 +214,17 @@ export const ResourceManager: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-power-budget-modal"))}
+              className="px-4 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 active:scale-95 text-xs font-semibold shadow-2xs transition flex items-center gap-2"
+              title="Calculate off-grid battery bank runtime, solar yield & medical load shedding"
+            >
+              <span>⚡</span>
+              <span>Power Budget</span>
+            </button>
+
             <button
               onClick={() => setAddModalOpen(true)}
               className="px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold shadow-md shadow-blue-500/20 transition flex items-center gap-2"

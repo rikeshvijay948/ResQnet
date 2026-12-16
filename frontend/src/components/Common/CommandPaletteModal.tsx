@@ -30,6 +30,7 @@ import {
   FaBroadcastTower,
   FaHelicopter,
   FaBed,
+  FaSolarPanel,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -264,6 +265,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-shelter-modal"));
+        },
+      },
+      {
+        id: "power-budget",
+        title: "Emergency Power & Solar Budget",
+        subtitle: "Calculate LiFePO4 battery runtime, solar recharge yield & medical load shedding",
+        category: "Tools",
+        icon: FaSolarPanel,
+        color: "bg-amber-600 text-white",
+        badge: "Alt + J",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-power-budget-modal"));
         },
       },
       {
