@@ -32,6 +32,7 @@ import {
   FaBed,
   FaSolarPanel,
   FaWater,
+  FaDraftingCompass,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -292,6 +293,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-flood-risk-modal"));
+        },
+      },
+      {
+        id: "insarag-marking",
+        title: "INSARAG Structural Collapse Marking",
+        subtitle: "UN USAR rubble search spray-stencil builder, K9 void alert & sector log",
+        category: "Emergency Action",
+        icon: FaDraftingCompass,
+        color: "bg-orange-600 text-white",
+        badge: "Alt + U",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-insarag-modal"));
         },
       },
       {

@@ -25,6 +25,7 @@ import MedevacLzModal from "../Common/MedevacLzModal";
 import ShelterCapacityModal from "../Common/ShelterCapacityModal";
 import EmergencyPowerBudgetModal from "../Common/EmergencyPowerBudgetModal";
 import FloodRiskEstimatorModal from "../Common/FloodRiskEstimatorModal";
+import InsaragMarkingModal from "../Common/InsaragMarkingModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -89,6 +90,7 @@ function Navbar() {
   const [shelterOpen, setShelterOpen] = useState(false);
   const [powerBudgetOpen, setPowerBudgetOpen] = useState(false);
   const [floodRiskOpen, setFloodRiskOpen] = useState(false);
+  const [insaragOpen, setInsaragOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -194,6 +196,7 @@ function Navbar() {
     const handleOpenShelter = () => setShelterOpen(true);
     const handleOpenPowerBudget = () => setPowerBudgetOpen(true);
     const handleOpenFloodRisk = () => setFloodRiskOpen(true);
+    const handleOpenInsarag = () => setInsaragOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -217,6 +220,7 @@ function Navbar() {
     window.addEventListener("open-shelter-modal", handleOpenShelter);
     window.addEventListener("open-power-budget-modal", handleOpenPowerBudget);
     window.addEventListener("open-flood-risk-modal", handleOpenFloodRisk);
+    window.addEventListener("open-insarag-modal", handleOpenInsarag);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -240,6 +244,7 @@ function Navbar() {
       window.removeEventListener("open-shelter-modal", handleOpenShelter);
       window.removeEventListener("open-power-budget-modal", handleOpenPowerBudget);
       window.removeEventListener("open-flood-risk-modal", handleOpenFloodRisk);
+      window.removeEventListener("open-insarag-modal", handleOpenInsarag);
     };
   }, []);
 
@@ -932,6 +937,12 @@ function Navbar() {
       <FloodRiskEstimatorModal
         isOpen={floodRiskOpen}
         onClose={() => setFloodRiskOpen(false)}
+      />
+
+      {/* UN INSARAG Structural Collapse Void Marking Modal */}
+      <InsaragMarkingModal
+        isOpen={insaragOpen}
+        onClose={() => setInsaragOpen(false)}
       />
     </>
   );

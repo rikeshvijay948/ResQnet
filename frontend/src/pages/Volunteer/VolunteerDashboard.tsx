@@ -279,6 +279,17 @@ export const VolunteerDashboard: React.FC = () => {
                 <span>🚁</span>
                 <span>Medevac LZ</span>
               </button>
+
+              {/* UN INSARAG USAR Marking Trigger */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-insarag-modal"))}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-900 text-xs font-semibold border border-orange-200/80 transition active:scale-95 shadow-2xs"
+                title="Open UN INSARAG Structural Collapse Void Marking & K9 Search Grid"
+              >
+                <span>🟠</span>
+                <span>INSARAG USAR</span>
+              </button>
             </div>
           </div>
         </div>
