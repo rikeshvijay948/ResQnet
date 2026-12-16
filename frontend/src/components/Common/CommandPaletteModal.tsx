@@ -33,6 +33,7 @@ import {
   FaSolarPanel,
   FaWater,
   FaDraftingCompass,
+  FaTint,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -306,6 +307,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-insarag-modal"));
+        },
+      },
+      {
+        id: "blood-bank-matcher",
+        title: "Mass-Casualty Blood Bank & Donor Matcher",
+        subtitle: "ABO/Rh emergency compatibility cross-match, cold-chain units & requisition dispatch",
+        category: "Emergency Action",
+        icon: FaTint,
+        color: "bg-red-700 text-white",
+        badge: "Alt + Y",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-blood-bank-modal"));
         },
       },
       {

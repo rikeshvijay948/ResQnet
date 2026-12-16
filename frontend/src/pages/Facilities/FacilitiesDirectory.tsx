@@ -193,6 +193,15 @@ export const FacilitiesDirectory: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-3">
             <button
+              onClick={() => window.dispatchEvent(new CustomEvent("open-blood-bank-modal"))}
+              className="px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200/80 active:scale-95 text-xs font-semibold shadow-2xs transition flex items-center gap-2"
+              title="Check ABO/Rh blood donor compatibility & hospital cold-chain blood bank reserves"
+            >
+              <span>🩸</span>
+              <span>Blood Bank</span>
+            </button>
+
+            <button
               onClick={() => window.dispatchEvent(new CustomEvent("open-shelter-modal"))}
               className="px-4 py-2.5 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 active:scale-95 text-xs font-semibold shadow-2xs transition flex items-center gap-2"
               title="Open live relief shelter bed capacity, accessible cots & intake roster"

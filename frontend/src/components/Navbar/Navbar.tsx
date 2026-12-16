@@ -26,6 +26,7 @@ import ShelterCapacityModal from "../Common/ShelterCapacityModal";
 import EmergencyPowerBudgetModal from "../Common/EmergencyPowerBudgetModal";
 import FloodRiskEstimatorModal from "../Common/FloodRiskEstimatorModal";
 import InsaragMarkingModal from "../Common/InsaragMarkingModal";
+import BloodBankMatcherModal from "../Common/BloodBankMatcherModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -91,6 +92,7 @@ function Navbar() {
   const [powerBudgetOpen, setPowerBudgetOpen] = useState(false);
   const [floodRiskOpen, setFloodRiskOpen] = useState(false);
   const [insaragOpen, setInsaragOpen] = useState(false);
+  const [bloodBankOpen, setBloodBankOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -197,6 +199,7 @@ function Navbar() {
     const handleOpenPowerBudget = () => setPowerBudgetOpen(true);
     const handleOpenFloodRisk = () => setFloodRiskOpen(true);
     const handleOpenInsarag = () => setInsaragOpen(true);
+    const handleOpenBloodBank = () => setBloodBankOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -221,6 +224,7 @@ function Navbar() {
     window.addEventListener("open-power-budget-modal", handleOpenPowerBudget);
     window.addEventListener("open-flood-risk-modal", handleOpenFloodRisk);
     window.addEventListener("open-insarag-modal", handleOpenInsarag);
+    window.addEventListener("open-blood-bank-modal", handleOpenBloodBank);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -245,6 +249,7 @@ function Navbar() {
       window.removeEventListener("open-power-budget-modal", handleOpenPowerBudget);
       window.removeEventListener("open-flood-risk-modal", handleOpenFloodRisk);
       window.removeEventListener("open-insarag-modal", handleOpenInsarag);
+      window.removeEventListener("open-blood-bank-modal", handleOpenBloodBank);
     };
   }, []);
 
@@ -943,6 +948,12 @@ function Navbar() {
       <InsaragMarkingModal
         isOpen={insaragOpen}
         onClose={() => setInsaragOpen(false)}
+      />
+
+      {/* Mass-Casualty Blood Bank Inventory & Donor Matcher Modal */}
+      <BloodBankMatcherModal
+        isOpen={bloodBankOpen}
+        onClose={() => setBloodBankOpen(false)}
       />
     </>
   );
