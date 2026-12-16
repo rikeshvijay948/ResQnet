@@ -24,6 +24,7 @@ import EmergencyCommsModal from "../Common/EmergencyCommsModal";
 import MedevacLzModal from "../Common/MedevacLzModal";
 import ShelterCapacityModal from "../Common/ShelterCapacityModal";
 import EmergencyPowerBudgetModal from "../Common/EmergencyPowerBudgetModal";
+import FloodRiskEstimatorModal from "../Common/FloodRiskEstimatorModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -87,6 +88,7 @@ function Navbar() {
   const [medevacOpen, setMedevacOpen] = useState(false);
   const [shelterOpen, setShelterOpen] = useState(false);
   const [powerBudgetOpen, setPowerBudgetOpen] = useState(false);
+  const [floodRiskOpen, setFloodRiskOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -191,6 +193,7 @@ function Navbar() {
     const handleOpenMedevac = () => setMedevacOpen(true);
     const handleOpenShelter = () => setShelterOpen(true);
     const handleOpenPowerBudget = () => setPowerBudgetOpen(true);
+    const handleOpenFloodRisk = () => setFloodRiskOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -213,6 +216,7 @@ function Navbar() {
     window.addEventListener("open-medevac-modal", handleOpenMedevac);
     window.addEventListener("open-shelter-modal", handleOpenShelter);
     window.addEventListener("open-power-budget-modal", handleOpenPowerBudget);
+    window.addEventListener("open-flood-risk-modal", handleOpenFloodRisk);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -235,6 +239,7 @@ function Navbar() {
       window.removeEventListener("open-medevac-modal", handleOpenMedevac);
       window.removeEventListener("open-shelter-modal", handleOpenShelter);
       window.removeEventListener("open-power-budget-modal", handleOpenPowerBudget);
+      window.removeEventListener("open-flood-risk-modal", handleOpenFloodRisk);
     };
   }, []);
 
@@ -921,6 +926,12 @@ function Navbar() {
       <EmergencyPowerBudgetModal
         isOpen={powerBudgetOpen}
         onClose={() => setPowerBudgetOpen(false)}
+      />
+
+      {/* Floodwater Depth & Vehicle Buoyancy Risk Estimator Modal */}
+      <FloodRiskEstimatorModal
+        isOpen={floodRiskOpen}
+        onClose={() => setFloodRiskOpen(false)}
       />
     </>
   );

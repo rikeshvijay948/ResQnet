@@ -31,6 +31,7 @@ import {
   FaHelicopter,
   FaBed,
   FaSolarPanel,
+  FaWater,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -278,6 +279,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-power-budget-modal"));
+        },
+      },
+      {
+        id: "flood-risk-estimator",
+        title: "Floodwater Depth & Vehicle Risk Estimator",
+        subtitle: "Assess pedestrian knockdown & sedan buoyancy sweep risk before crossing runoff",
+        category: "Emergency Action",
+        icon: FaWater,
+        color: "bg-cyan-700 text-white",
+        badge: "Alt + Q",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-flood-risk-modal"));
         },
       },
       {

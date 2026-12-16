@@ -123,6 +123,16 @@ export const CitizenDashboard: React.FC = () => {
                 <span>🧠</span>
                 <span>Mental Health PFA</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-flood-risk-modal"))}
+                className="py-3 px-4 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs font-bold border border-sky-200/80 transition active:scale-95 flex items-center gap-2 shadow-2xs"
+                title="Estimate floodwater depth sweep risk and vehicle buoyancy hazards before crossing"
+              >
+                <span>🌊</span>
+                <span>Flood Risk</span>
+              </button>
               <BatterySentinelBadge />
               <Link
                 to="/report-emergency"
