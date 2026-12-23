@@ -133,6 +133,16 @@ export const CitizenDashboard: React.FC = () => {
                 <span>🌊</span>
                 <span>Flood Risk</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-utility-shutoff-modal"))}
+                className="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold border border-slate-300/80 transition active:scale-95 flex items-center gap-2 shadow-2xs"
+                title="Step-by-step gas valve, electrical breaker & potable water main shutoff guide"
+              >
+                <span>🔧</span>
+                <span>Utility Shutoff</span>
+              </button>
               <BatterySentinelBadge />
               <Link
                 to="/report-emergency"

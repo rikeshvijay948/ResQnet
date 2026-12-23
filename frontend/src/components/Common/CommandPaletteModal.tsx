@@ -35,6 +35,7 @@ import {
   FaDraftingCompass,
   FaTint,
   FaFaucet,
+  FaWrench,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -334,6 +335,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-water-purification-modal"));
+        },
+      },
+      {
+        id: "utility-shutoff",
+        title: "Emergency Gas, Power & Water Shutoff Guide",
+        subtitle: "Step-by-step gas valve lockout, breaker panel shutdown & potable water protection",
+        category: "Emergency Action",
+        icon: FaWrench,
+        color: "bg-slate-800 text-white",
+        badge: "Alt + Z",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-utility-shutoff-modal"));
         },
       },
       {
