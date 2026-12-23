@@ -217,6 +217,16 @@ export const ResourceManager: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-water-purification-modal"))}
+              className="px-4 py-2.5 rounded-2xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-200/80 active:scale-95 text-xs font-semibold shadow-2xs transition flex items-center gap-2"
+              title="WHO/CDC chlorine dosing, Aquatabs calculator, boiling hold times & homemade ORS"
+            >
+              <span>🚰</span>
+              <span>Water Dosing</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("open-power-budget-modal"))}
               className="px-4 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 active:scale-95 text-xs font-semibold shadow-2xs transition flex items-center gap-2"
               title="Calculate off-grid battery bank runtime, solar yield & medical load shedding"

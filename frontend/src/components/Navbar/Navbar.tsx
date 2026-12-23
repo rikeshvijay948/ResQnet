@@ -27,6 +27,7 @@ import EmergencyPowerBudgetModal from "../Common/EmergencyPowerBudgetModal";
 import FloodRiskEstimatorModal from "../Common/FloodRiskEstimatorModal";
 import InsaragMarkingModal from "../Common/InsaragMarkingModal";
 import BloodBankMatcherModal from "../Common/BloodBankMatcherModal";
+import WaterPurificationModal from "../Common/WaterPurificationModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -93,6 +94,7 @@ function Navbar() {
   const [floodRiskOpen, setFloodRiskOpen] = useState(false);
   const [insaragOpen, setInsaragOpen] = useState(false);
   const [bloodBankOpen, setBloodBankOpen] = useState(false);
+  const [waterPurificationOpen, setWaterPurificationOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -200,6 +202,7 @@ function Navbar() {
     const handleOpenFloodRisk = () => setFloodRiskOpen(true);
     const handleOpenInsarag = () => setInsaragOpen(true);
     const handleOpenBloodBank = () => setBloodBankOpen(true);
+    const handleOpenWaterPurification = () => setWaterPurificationOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -225,6 +228,7 @@ function Navbar() {
     window.addEventListener("open-flood-risk-modal", handleOpenFloodRisk);
     window.addEventListener("open-insarag-modal", handleOpenInsarag);
     window.addEventListener("open-blood-bank-modal", handleOpenBloodBank);
+    window.addEventListener("open-water-purification-modal", handleOpenWaterPurification);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -250,6 +254,7 @@ function Navbar() {
       window.removeEventListener("open-flood-risk-modal", handleOpenFloodRisk);
       window.removeEventListener("open-insarag-modal", handleOpenInsarag);
       window.removeEventListener("open-blood-bank-modal", handleOpenBloodBank);
+      window.removeEventListener("open-water-purification-modal", handleOpenWaterPurification);
     };
   }, []);
 
@@ -954,6 +959,12 @@ function Navbar() {
       <BloodBankMatcherModal
         isOpen={bloodBankOpen}
         onClose={() => setBloodBankOpen(false)}
+      />
+
+      {/* Emergency Water Disinfection & WASH Dosing Modal */}
+      <WaterPurificationModal
+        isOpen={waterPurificationOpen}
+        onClose={() => setWaterPurificationOpen(false)}
       />
     </>
   );

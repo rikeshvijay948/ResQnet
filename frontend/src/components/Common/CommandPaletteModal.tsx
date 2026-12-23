@@ -34,6 +34,7 @@ import {
   FaWater,
   FaDraftingCompass,
   FaTint,
+  FaFaucet,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -320,6 +321,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-blood-bank-modal"));
+        },
+      },
+      {
+        id: "water-purification",
+        title: "Emergency Water Purification & WASH",
+        subtitle: "Chlorine bleach dosing, Aquatabs count, boiling times & cholera ORS formula",
+        category: "Tools",
+        icon: FaFaucet,
+        color: "bg-cyan-700 text-white",
+        badge: "Alt + X",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-water-purification-modal"));
         },
       },
       {
