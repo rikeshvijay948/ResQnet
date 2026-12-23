@@ -37,6 +37,7 @@ import {
   FaFaucet,
   FaWrench,
   FaBaby,
+  FaTruck,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -362,6 +363,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-pediatric-modal"));
+        },
+      },
+      {
+        id: "convoy-planner",
+        title: "Relief Convoy & Fuel Range Planner",
+        subtitle: "Diesel safety margins, extra jerrycan deficit, convoy spacing & vehicle march roster",
+        category: "Tools",
+        icon: FaTruck,
+        color: "bg-emerald-700 text-white",
+        badge: "Alt + 1",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-convoy-modal"));
         },
       },
       {

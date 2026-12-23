@@ -217,6 +217,16 @@ export const ResourceManager: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-convoy-modal"))}
+              className="px-4 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200/80 active:scale-95 text-xs font-semibold shadow-2xs transition flex items-center gap-2"
+              title="Plan relief convoy fuel margins, extra jerrycan needs & vehicle march roster"
+            >
+              <span>🚛</span>
+              <span>Convoy Planner</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => window.dispatchEvent(new CustomEvent("open-water-purification-modal"))}
               className="px-4 py-2.5 rounded-2xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 border border-cyan-200/80 active:scale-95 text-xs font-semibold shadow-2xs transition flex items-center gap-2"
               title="WHO/CDC chlorine dosing, Aquatabs calculator, boiling hold times & homemade ORS"

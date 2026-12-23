@@ -30,6 +30,7 @@ import BloodBankMatcherModal from "../Common/BloodBankMatcherModal";
 import WaterPurificationModal from "../Common/WaterPurificationModal";
 import UtilityShutoffModal from "../Common/UtilityShutoffModal";
 import PediatricVitalsModal from "../Common/PediatricVitalsModal";
+import ConvoyPlannerModal from "../Common/ConvoyPlannerModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -99,6 +100,7 @@ function Navbar() {
   const [waterPurificationOpen, setWaterPurificationOpen] = useState(false);
   const [utilityShutoffOpen, setUtilityShutoffOpen] = useState(false);
   const [pediatricOpen, setPediatricOpen] = useState(false);
+  const [convoyOpen, setConvoyOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -209,6 +211,7 @@ function Navbar() {
     const handleOpenWaterPurification = () => setWaterPurificationOpen(true);
     const handleOpenUtilityShutoff = () => setUtilityShutoffOpen(true);
     const handleOpenPediatric = () => setPediatricOpen(true);
+    const handleOpenConvoy = () => setConvoyOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -237,6 +240,7 @@ function Navbar() {
     window.addEventListener("open-water-purification-modal", handleOpenWaterPurification);
     window.addEventListener("open-utility-shutoff-modal", handleOpenUtilityShutoff);
     window.addEventListener("open-pediatric-modal", handleOpenPediatric);
+    window.addEventListener("open-convoy-modal", handleOpenConvoy);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -265,6 +269,7 @@ function Navbar() {
       window.removeEventListener("open-water-purification-modal", handleOpenWaterPurification);
       window.removeEventListener("open-utility-shutoff-modal", handleOpenUtilityShutoff);
       window.removeEventListener("open-pediatric-modal", handleOpenPediatric);
+      window.removeEventListener("open-convoy-modal", handleOpenConvoy);
     };
   }, []);
 
@@ -987,6 +992,12 @@ function Navbar() {
       <PediatricVitalsModal
         isOpen={pediatricOpen}
         onClose={() => setPediatricOpen(false)}
+      />
+
+      {/* Disaster Supply Convoy Fuel Range & Route Manifest Planner Modal */}
+      <ConvoyPlannerModal
+        isOpen={convoyOpen}
+        onClose={() => setConvoyOpen(false)}
       />
     </>
   );
