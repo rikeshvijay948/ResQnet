@@ -290,6 +290,17 @@ export const VolunteerDashboard: React.FC = () => {
                 <span>🟠</span>
                 <span>INSARAG USAR</span>
               </button>
+
+              {/* Pediatric Emergency Vitals & Dosing Trigger */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-pediatric-modal"))}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-900 text-xs font-semibold border border-pink-200/80 transition active:scale-95 shadow-2xs"
+                title="Open PALS / Broselow Pediatric Vitals & Resuscitation Dosing Reference"
+              >
+                <span>👶</span>
+                <span>Pediatric Vitals</span>
+              </button>
             </div>
           </div>
         </div>

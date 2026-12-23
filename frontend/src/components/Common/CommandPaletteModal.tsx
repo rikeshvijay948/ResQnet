@@ -36,6 +36,7 @@ import {
   FaTint,
   FaFaucet,
   FaWrench,
+  FaBaby,
 } from "react-icons/fa";
 import { soundAlerts } from "../../utils/soundAlerts";
 
@@ -348,6 +349,19 @@ export default function CommandPaletteModal({ isOpen, onClose }: Props) {
         action: () => {
           onClose();
           window.dispatchEvent(new CustomEvent("open-utility-shutoff-modal"));
+        },
+      },
+      {
+        id: "pediatric-vitals",
+        title: "Pediatric Vitals & Resuscitation Dosing",
+        subtitle: "Broselow age vitals, 20 mL/kg shock fluid bolus & weight-based medication dosing",
+        category: "Emergency Action",
+        icon: FaBaby,
+        color: "bg-pink-600 text-white",
+        badge: "Alt + A",
+        action: () => {
+          onClose();
+          window.dispatchEvent(new CustomEvent("open-pediatric-modal"));
         },
       },
       {

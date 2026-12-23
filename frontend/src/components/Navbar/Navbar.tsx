@@ -29,6 +29,7 @@ import InsaragMarkingModal from "../Common/InsaragMarkingModal";
 import BloodBankMatcherModal from "../Common/BloodBankMatcherModal";
 import WaterPurificationModal from "../Common/WaterPurificationModal";
 import UtilityShutoffModal from "../Common/UtilityShutoffModal";
+import PediatricVitalsModal from "../Common/PediatricVitalsModal";
 import type { Notification } from "../../types";
 import {
   apiGetNotifications,
@@ -97,6 +98,7 @@ function Navbar() {
   const [bloodBankOpen, setBloodBankOpen] = useState(false);
   const [waterPurificationOpen, setWaterPurificationOpen] = useState(false);
   const [utilityShutoffOpen, setUtilityShutoffOpen] = useState(false);
+  const [pediatricOpen, setPediatricOpen] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
 
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -206,6 +208,7 @@ function Navbar() {
     const handleOpenBloodBank = () => setBloodBankOpen(true);
     const handleOpenWaterPurification = () => setWaterPurificationOpen(true);
     const handleOpenUtilityShutoff = () => setUtilityShutoffOpen(true);
+    const handleOpenPediatric = () => setPediatricOpen(true);
 
     window.addEventListener("keydown", handleKeyDown);
     window.addEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -233,6 +236,7 @@ function Navbar() {
     window.addEventListener("open-blood-bank-modal", handleOpenBloodBank);
     window.addEventListener("open-water-purification-modal", handleOpenWaterPurification);
     window.addEventListener("open-utility-shutoff-modal", handleOpenUtilityShutoff);
+    window.addEventListener("open-pediatric-modal", handleOpenPediatric);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("open-hotlines-modal", handleOpenHotlines);
@@ -260,6 +264,7 @@ function Navbar() {
       window.removeEventListener("open-blood-bank-modal", handleOpenBloodBank);
       window.removeEventListener("open-water-purification-modal", handleOpenWaterPurification);
       window.removeEventListener("open-utility-shutoff-modal", handleOpenUtilityShutoff);
+      window.removeEventListener("open-pediatric-modal", handleOpenPediatric);
     };
   }, []);
 
@@ -976,6 +981,12 @@ function Navbar() {
       <UtilityShutoffModal
         isOpen={utilityShutoffOpen}
         onClose={() => setUtilityShutoffOpen(false)}
+      />
+
+      {/* Pediatric Emergency Vital Signs & Weight Dosing Modal */}
+      <PediatricVitalsModal
+        isOpen={pediatricOpen}
+        onClose={() => setPediatricOpen(false)}
       />
     </>
   );
